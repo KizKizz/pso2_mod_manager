@@ -36,7 +36,8 @@ Future<void> itemSwapWorkingPopup(context, bool isVanillaSwap, ItemData lItemDat
           builder: (context) {
             return AlertDialog(
               shape: RoundedRectangleBorder(
-                borderRadius: const BorderRadius.all(Radius.circular(0)),
+                side: BorderSide(color: Theme.of(context).colorScheme.outline, width: 1.5),
+                borderRadius: const BorderRadius.all(Radius.circular(5)),
               ),
               backgroundColor: Theme.of(context).scaffoldBackgroundColor.withAlpha(uiDialogBackgroundColorAlpha.value),
               insetPadding: const EdgeInsets.all(0),

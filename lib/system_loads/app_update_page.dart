@@ -128,6 +128,8 @@ class _AppUpdatePageState extends State<AppUpdatePage> {
                                       final prefs = await SharedPreferences.getInstance();
                                       appVersionUpdateSkip = remoteVersion;
                                       prefs.setString('appVersionUpdateSkip', appVersionUpdateSkip);
+                                      pageIndex++;
+                                      curPage.value = appPages[pageIndex];
                                     },
                                     child: Text(appText.skip),
                                   ),

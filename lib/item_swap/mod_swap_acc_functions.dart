@@ -164,7 +164,22 @@ Future<Directory> modSwapAccessories(
       }
     }
 
-    //copy extra files & remove extras
+    // Copy extra files & remove extras
+    if (renamedExtractedGroup1Files.isNotEmpty) {
+      for (var extractedFileT in extractedGroup1FilesT.where((e) => p.extension(e.path) == '.aqm')) {
+        if (renamedExtractedGroup1Files.where((element) => p.basename(element.path) == p.basename(extractedFileT.path)).isEmpty) {
+          extractedFileT.copySync(Uri.file('${p.dirname(renamedExtractedGroup1Files.first.path)}/${p.basename(extractedFileT.path)}').toFilePath());
+        }
+      }
+    }
+    if (renamedExtractedGroup2Files.isNotEmpty) {
+      for (var extractedFileT in extractedGroup2FilesT.where((e) => p.extension(e.path) == '.aqm')) {
+        if (renamedExtractedGroup2Files.where((element) => p.basename(element.path) == p.basename(extractedFileT.path)).isEmpty) {
+          extractedFileT.copySync(Uri.file('${p.dirname(renamedExtractedGroup2Files.first.path)}/${p.basename(extractedFileT.path)}').toFilePath());
+        }
+      }
+    }
+
     // if (renamedExtractedGroup1Files.isNotEmpty) {
     //   for (var extractedFileT in extractedGroup1FilesT) {
     //     if (renamedExtractedGroup1Files.where((element) => p.basename(element.path) == p.basename(extractedFileT.path)).isEmpty) {

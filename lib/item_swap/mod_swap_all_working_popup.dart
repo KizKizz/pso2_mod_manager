@@ -87,7 +87,8 @@ Future<void> modSwapAllWorkingPopup(context, bool isVanillaSwap, ItemData lItemD
             }
             return AlertDialog(
               shape: RoundedRectangleBorder(
-                borderRadius: const BorderRadius.all(Radius.circular(0)),
+                side: BorderSide(color: Theme.of(context).colorScheme.outline, width: 1.5),
+                borderRadius: const BorderRadius.all(Radius.circular(5)),
               ),
               backgroundColor: Theme.of(context).scaffoldBackgroundColor.withAlpha(uiDialogBackgroundColorAlpha.value),
               insetPadding: const EdgeInsets.all(0),
