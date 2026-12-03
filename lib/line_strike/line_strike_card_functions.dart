@@ -37,11 +37,13 @@ Future<List<LineStrikeCard>> lineStrikeCardsFetch() async {
   //Load vg from playerItemdata
   List<ItemData> csvCardZeroData = pItemData
       .where(
-          (element) => element.csvFileName == 'Line Duel Cards.csv' && p.basenameWithoutExtension(element.infos.entries.firstWhere((element) => element.key == 'IcePath').value).characters.last == '0')
+        (element) => element.csvFileName == 'Line Duel Cards.csv' && p.basenameWithoutExtension(element.infos.entries.firstWhere((element) => element.key == 'IcePath').value).characters.last == '0',
+      )
       .toList();
   List<ItemData> csvCardOneData = pItemData
       .where(
-          (element) => element.csvFileName == 'Line Duel Cards.csv' && p.basenameWithoutExtension(element.infos.entries.firstWhere((element) => element.key == 'IcePath').value).characters.last == '1')
+        (element) => element.csvFileName == 'Line Duel Cards.csv' && p.basenameWithoutExtension(element.infos.entries.firstWhere((element) => element.key == 'IcePath').value).characters.last == '1',
+      )
       .toList();
   List<ItemData> csvCardZeroIconData = pItemData
       .where((element) => element.csvFileName == 'Line Duel Icons.csv' && p.basenameWithoutExtension(element.infos.entries.firstWhere((element) => element.key == 'Path').value).characters.last == '0')
@@ -52,43 +54,77 @@ Future<List<LineStrikeCard>> lineStrikeCardsFetch() async {
 
   for (var data in csvCardZeroData.where((e) => cardData.indexWhere((c) => e.iconImagePath.contains(c.cardZeroDdsName)) == -1)) {
     await Future.delayed(const Duration(milliseconds: 50));
-    ItemData cardZeroIconData = csvCardZeroIconData.firstWhere((e) => e.iconImagePath.contains(p.basenameWithoutExtension(data.iconImagePath.replaceAll('\\', p.separator)).replaceFirst('card', 'icon')));
-    String cardOneString = p.basenameWithoutExtension(data.iconImagePath.replaceAll('\\', p.separator)).replaceRange(p.basenameWithoutExtension(data.iconImagePath.replaceAll('\\', p.separator)).length - 1, null, '1');
-    ItemData cardOneData = csvCardOneData.firstWhere((e) => e.iconImagePath.contains(cardOneString));
+    ItemData cardZeroIconData = csvCardZeroIconData.firstWhere(
+      (e) => e.iconImagePath.contains(p.basenameWithoutExtension(data.iconImagePath.replaceAll('\\', p.separator)).replaceFirst('card', 'icon')),
+    );
+    String cardOneString = p
+        .basenameWithoutExtension(data.iconImagePath.replaceAll('\\', p.separator))
+        .replaceRange(p.basenameWithoutExtension(data.iconImagePath.replaceAll('\\', p.separator)).length - 1, null, '1');
+    int cardOneIndex = csvCardOneData.indexWhere((e) => e.iconImagePath.contains(cardOneString));
+    if (cardOneIndex == -1) continue;
+    ItemData cardOneData = csvCardOneData[cardOneIndex];
     ItemData cardOneIconData = csvCardOneIconData.firstWhere((e) => e.iconImagePath.contains(cardOneString.replaceFirst('card', 'icon')));
 
     //card0
-    String cardZeroIcePath = p.withoutExtension(pso2binDirPath +
-        p.separator +
-        oItemData.firstWhere((e) => e.path.contains(data.infos.entries.firstWhere((element) => element.key == 'Ice Hash').value.split('\\').last)).path.replaceAll('/', p.separator));
-    String cardZeroIconIcePath = p.withoutExtension(pso2binDirPath +
-        p.separator +
-        oItemData
-            .firstWhere((e) => e.path.contains(cardZeroIconData.infos.entries.firstWhere((element) => element.key == 'Ice Hash - Image').value.split('\\').last))
-            .path
-            .replaceAll('/', p.separator));
+    String cardZeroIcePath = p.withoutExtension(
+      pso2binDirPath +
+          p.separator +
+          oItemData.firstWhere((e) => e.path.contains(data.infos.entries.firstWhere((element) => element.key == 'Ice Hash').value.split('\\').last)).path.replaceAll('/', p.separator),
+    );
+    String cardZeroIconIcePath = p.withoutExtension(
+      pso2binDirPath +
+          p.separator +
+          oItemData
+              .firstWhere((e) => e.path.contains(cardZeroIconData.infos.entries.firstWhere((element) => element.key == 'Ice Hash - Image').value.split('\\').last))
+              .path
+              .replaceAll('/', p.separator),
+    );
     String cardZeroDdsName = p.basenameWithoutExtension(data.infos.entries.firstWhere((element) => element.key == 'IcePath').value.split('/').last);
     String cardZeroIconDdsName = p.basenameWithoutExtension(cardZeroIconData.infos.entries.firstWhere((element) => element.key == 'Path').value.split('/').last);
     String cardZeroIconWebPath = '$githubIconDatabaseLink${data.iconImagePath.replaceAll('\\', '/')}';
     String cardZeroSquareIconWebPath = '$githubIconDatabaseLink${cardZeroIconData.iconImagePath.replaceAll('\\', '/')}';
 
     //card1
-    String cardOneIcePath = p.withoutExtension(pso2binDirPath +
-        p.separator +
-        oItemData.firstWhere((e) => e.path.contains(cardOneData.infos.entries.firstWhere((element) => element.key == 'Ice Hash').value.split('\\').last)).path.replaceAll('/', p.separator));
-    String cardOneIconIcePath = p.withoutExtension(pso2binDirPath +
-        p.separator +
-        oItemData
-            .firstWhere((e) => e.path.contains(cardOneIconData.infos.entries.firstWhere((element) => element.key == 'Ice Hash - Image').value.split('\\').last))
-            .path
-            .replaceAll('/', p.separator));
+    String cardOneIcePath = p.withoutExtension(
+      pso2binDirPath +
+          p.separator +
+          oItemData.firstWhere((e) => e.path.contains(cardOneData.infos.entries.firstWhere((element) => element.key == 'Ice Hash').value.split('\\').last)).path.replaceAll('/', p.separator),
+    );
+    String cardOneIconIcePath = p.withoutExtension(
+      pso2binDirPath +
+          p.separator +
+          oItemData
+              .firstWhere((e) => e.path.contains(cardOneIconData.infos.entries.firstWhere((element) => element.key == 'Ice Hash - Image').value.split('\\').last))
+              .path
+              .replaceAll('/', p.separator),
+    );
     String cardOneDdsName = p.basenameWithoutExtension(cardOneData.infos.entries.firstWhere((element) => element.key == 'IcePath').value.split('/').last);
     String cardOneIconDdsName = p.basenameWithoutExtension(cardOneIconData.infos.entries.firstWhere((element) => element.key == 'Path').value.split('/').last);
     String cardOneIconWebPath = '$githubIconDatabaseLink${cardOneData.iconImagePath.replaceAll('\\', '/')}';
     String cardOneSquareIconWebPath = '$githubIconDatabaseLink${cardOneIconData.iconImagePath.replaceAll('\\', '/')}';
     await Future.delayed(const Duration(milliseconds: 50));
-    cardData.add(LineStrikeCard(cardZeroIcePath, cardZeroIconIcePath, cardZeroDdsName, cardZeroIconDdsName, cardZeroIconWebPath, cardZeroSquareIconWebPath, '', '', cardOneIcePath, cardOneIconIcePath,
-        cardOneDdsName, cardOneIconDdsName, cardOneIconWebPath, cardOneSquareIconWebPath, '', '', '', false));
+    cardData.add(
+      LineStrikeCard(
+        cardZeroIcePath,
+        cardZeroIconIcePath,
+        cardZeroDdsName,
+        cardZeroIconDdsName,
+        cardZeroIconWebPath,
+        cardZeroSquareIconWebPath,
+        '',
+        '',
+        cardOneIcePath,
+        cardOneIconIcePath,
+        cardOneDdsName,
+        cardOneIconDdsName,
+        cardOneIconWebPath,
+        cardOneSquareIconWebPath,
+        '',
+        '',
+        '',
+        false,
+      ),
+    );
   }
 
   saveMasterLineStrikeCardListToJson(cardData);
@@ -141,7 +177,12 @@ Future<bool> customImageApply(context, String imgPath, LineStrikeCard cardDataFi
       Future.delayed(const Duration(microseconds: 10));
 
       replacedCardZeroIce = await cardArtReplace(
-          context, replaceImage, cardDataFile.cardZeroIcePath, cardDataFile.cardZeroDdsName, Uri.file('$newCardZeroTempIcePath/${p.basename(cardDataFile.cardZeroIconWebPath)}').toFilePath());
+        context,
+        replaceImage,
+        cardDataFile.cardZeroIcePath,
+        cardDataFile.cardZeroDdsName,
+        Uri.file('$newCardZeroTempIcePath/${p.basename(cardDataFile.cardZeroIconWebPath)}').toFilePath(),
+      );
 
       if (replacedCardZeroIce != null && replacedCardZeroIce.existsSync()) {
         int i = 0;
@@ -190,7 +231,12 @@ Future<bool> customImageApply(context, String imgPath, LineStrikeCard cardDataFi
         lineStrikeStatus.value = appText.dText(appText.repackingFile, p.basename(cardDataFile.cardOneIcePath));
         Future.delayed(const Duration(microseconds: 10));
         replacedCardOneIce = await cardArtReplace(
-            context, replaceImage, cardDataFile.cardOneIcePath, cardDataFile.cardOneDdsName, Uri.file('$newCardOneTempIcePath/${p.basename(cardDataFile.cardOneIconWebPath)}').toFilePath());
+          context,
+          replaceImage,
+          cardDataFile.cardOneIcePath,
+          cardDataFile.cardOneDdsName,
+          Uri.file('$newCardOneTempIcePath/${p.basename(cardDataFile.cardOneIconWebPath)}').toFilePath(),
+        );
       } else {
         await Directory(Uri.file('$lineStrikeCardTempDirPath/${p.basename(cardDataFile.cardOneIcePath)}').toFilePath()).delete(recursive: true);
         replacedCardOneIce = await replacedCardZeroIce!.copy(replacedCardZeroIce.path.replaceFirst(p.basename(cardDataFile.cardOneIcePath), cardDataFile.cardOneIcePath));
@@ -242,8 +288,12 @@ Future<bool> customImageApply(context, String imgPath, LineStrikeCard cardDataFi
       // Status
       lineStrikeStatus.value = appText.dText(appText.repackingFile, p.basename(cardDataFile.cardZeroIconIcePath));
       Future.delayed(const Duration(microseconds: 10));
-      replacedCardZeroIconIce = await cardIconArtReplace(resizedIconImage, cardDataFile.cardZeroIconIcePath, cardDataFile.cardZeroIconDdsName,
-          Uri.file('$newCardZeroTempIconIcePath/${p.basename(cardDataFile.cardZeroSquareIconWebPath)}').toFilePath());
+      replacedCardZeroIconIce = await cardIconArtReplace(
+        resizedIconImage,
+        cardDataFile.cardZeroIconIcePath,
+        cardDataFile.cardZeroIconDdsName,
+        Uri.file('$newCardZeroTempIconIcePath/${p.basename(cardDataFile.cardZeroSquareIconWebPath)}').toFilePath(),
+      );
       if (replacedCardZeroIconIce != null && replacedCardZeroIconIce.existsSync()) {
         int i = 0;
         while (i < 10) {
@@ -539,11 +589,17 @@ Future<File?> cardIconArtReplace(img.Image? resizedIconImage, String iconIcePath
       await File(Uri.file(downloadedSquareIconWebPath).toFilePath()).writeAsBytes(img.encodePng(ogCardIcon!));
 
       if (Platform.isLinux) {
-        await Process.run('wine $pngDdsConvExePath',
-          [Uri.file(downloadedSquareIconWebPath).toFilePath(), Uri.file(downloadedSquareIconWebPath.replaceFirst(p.extension(downloadedSquareIconWebPath), '.dds')).toFilePath(), '-pngtodds']);
+        await Process.run('wine $pngDdsConvExePath', [
+          Uri.file(downloadedSquareIconWebPath).toFilePath(),
+          Uri.file(downloadedSquareIconWebPath.replaceFirst(p.extension(downloadedSquareIconWebPath), '.dds')).toFilePath(),
+          '-pngtodds',
+        ]);
       } else {
-        await Process.run(pngDdsConvExePath,
-          [Uri.file(downloadedSquareIconWebPath).toFilePath(), Uri.file(downloadedSquareIconWebPath.replaceFirst(p.extension(downloadedSquareIconWebPath), '.dds')).toFilePath(), '-pngtodds']);
+        await Process.run(pngDdsConvExePath, [
+          Uri.file(downloadedSquareIconWebPath).toFilePath(),
+          Uri.file(downloadedSquareIconWebPath.replaceFirst(p.extension(downloadedSquareIconWebPath), '.dds')).toFilePath(),
+          '-pngtodds',
+        ]);
       }
       await File(Uri.file(downloadedSquareIconWebPath).toFilePath()).delete();
     }
@@ -556,8 +612,9 @@ Future<File?> cardIconArtReplace(img.Image? resizedIconImage, String iconIcePath
       }
       Directory(Uri.file('$lineStrikeCardTempDirPath/${p.basename(iconIcePath)}').toFilePath()).deleteSync(recursive: true);
 
-      File renamedFile =
-          await File(Uri.file('$lineStrikeCardTempDirPath/${p.basename(iconIcePath)}.ice').toFilePath()).rename(Uri.file('$lineStrikeCardTempDirPath/${p.basename(iconIcePath)}').toFilePath());
+      File renamedFile = await File(
+        Uri.file('$lineStrikeCardTempDirPath/${p.basename(iconIcePath)}.ice').toFilePath(),
+      ).rename(Uri.file('$lineStrikeCardTempDirPath/${p.basename(iconIcePath)}').toFilePath());
       return renamedFile;
     }
   }
@@ -591,13 +648,7 @@ Future<File?> cardExport(LineStrikeCard card) async {
       }
       img.Image? pngFile = await img.decodePngFile(ddsFile.path.replaceFirst(p.extension(ddsFile.path), '.png'));
 
-      img.Image croppedImage = img.copyCrop(
-        pngFile!,
-        x: 1,
-        y: 0,
-        width: 367,
-        height: 512,
-      );
+      img.Image croppedImage = img.copyCrop(pngFile!, x: 1, y: 0, width: 367, height: 512);
       DateTime now = DateTime.now();
       String formattedDate = DateFormat('MM-dd-yyyy-kk-mm-ss').format(now);
       File exportedFile = await File(Uri.file('$lineStrikeExportedCardsDirPath/${card.cardZeroDdsName}_$formattedDate.png').toFilePath()).writeAsBytes(img.encodePng(croppedImage));
@@ -618,13 +669,18 @@ Future<File?> cardExport(LineStrikeCard card) async {
 }
 
 Future<bool> customImageRemove(LineStrikeCard card, List<LineStrikeCard> lineStrikeCardList) async {
-  File? downloadedCardZeroIceFile =
-      await originalIceDownload(card.cardZeroIcePath.replaceFirst(Uri.file('$pso2binDirPath/').toFilePath(), ''), p.dirname(card.cardZeroIcePath), lineStrikeStatus);
-  File? downloadedCardZeroIconIceFile =
-      await originalIceDownload(card.cardZeroIconIcePath.replaceFirst(Uri.file('$pso2binDirPath/').toFilePath(), ''), p.dirname(card.cardZeroIconIcePath), lineStrikeStatus);
+  File? downloadedCardZeroIceFile = await originalIceDownload(card.cardZeroIcePath.replaceFirst(Uri.file('$pso2binDirPath/').toFilePath(), ''), p.dirname(card.cardZeroIcePath), lineStrikeStatus);
+  File? downloadedCardZeroIconIceFile = await originalIceDownload(
+    card.cardZeroIconIcePath.replaceFirst(Uri.file('$pso2binDirPath/').toFilePath(), ''),
+    p.dirname(card.cardZeroIconIcePath),
+    lineStrikeStatus,
+  );
   File? downloadedCardOneIceFile = await originalIceDownload(card.cardOneIcePath.replaceFirst(Uri.file('$pso2binDirPath/').toFilePath(), ''), p.dirname(card.cardOneIcePath), lineStrikeStatus);
-  File? downloadedCardOneIconIceFile =
-      await originalIceDownload(card.cardOneIconIcePath.replaceFirst(Uri.file('$pso2binDirPath/').toFilePath(), ''), p.dirname(card.cardOneIconIcePath), lineStrikeStatus);
+  File? downloadedCardOneIconIceFile = await originalIceDownload(
+    card.cardOneIconIcePath.replaceFirst(Uri.file('$pso2binDirPath/').toFilePath(), ''),
+    p.dirname(card.cardOneIconIcePath),
+    lineStrikeStatus,
+  );
   //remove settings
   if (downloadedCardZeroIceFile != null) card.cardZeroReplacedIceMd5 = '';
   if (downloadedCardZeroIconIceFile != null) card.cardZeroReplacedIconIceMd5 = '';
