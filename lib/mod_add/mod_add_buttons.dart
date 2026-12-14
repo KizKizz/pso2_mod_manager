@@ -11,7 +11,9 @@ import 'package:pso2_mod_manager/mod_add/mod_add_filter_popup.dart';
 import 'package:pso2_mod_manager/mod_add/mod_add_function.dart';
 import 'package:pso2_mod_manager/mod_add/mod_add_grid.dart';
 import 'package:pso2_mod_manager/mod_add/mod_add_to_set_popup.dart';
+import 'package:pso2_mod_manager/mod_data/load_mods.dart';
 import 'package:pso2_mod_manager/mod_sets/mod_set_class.dart';
+import 'package:pso2_mod_manager/mod_sets/mod_set_functions.dart';
 import 'package:pso2_mod_manager/shared_prefs.dart';
 import 'package:pso2_mod_manager/v3_home/mod_add.dart';
 import 'package:signals/signals_flutter.dart';
@@ -232,6 +234,8 @@ class _ModAddProcessedButtonsState extends State<ModAddProcessedButtons> {
                     modAddingList.isNotEmpty ? curModAddProcessedStatus.value = ModAddProcessedState.dataInList : curModAddProcessedStatus.value = ModAddProcessedState.waiting;
                     modSetsToAdd.clear();
                     modAddProcessingStatus.value = '';
+                    saveMasterModListToJson();
+                    if (modSetsToAdd.isNotEmpty) saveMasterModSetListToJson();
                     mainGridStatus.value = '[${DateTime.now()}] Mod(s) Added';
                   }
                 : null,
