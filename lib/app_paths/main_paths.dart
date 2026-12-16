@@ -236,3 +236,31 @@ Future<void> createMainDirs() async {
   if (Directory(modAddTempDirPath).existsSync()) Directory(modAddTempDirPath).deleteSync(recursive: true);
   if (Directory(modSwapTempDirPath).existsSync()) Directory(modSwapTempDirPath).deleteSync(recursive: true);
 }
+
+Future<bool> jsonFilePathsReplace(String oldPath, String newPath) async {
+  if (oldPath.isEmpty || newPath.isEmpty) return false;
+
+  final jsonFiles = [
+    File(mainModListJsonPath),
+    File(mainModSetListJsonPath),
+    File(mainAqmInjectListJsonPath),
+    File(mainCmlItemListJsonPath),
+    File(mainVitalGaugeListJsonPath),
+    File(mainLineStrikeCardListJsonPath),
+    File(mainLineStrikeBoardListJsonPath),
+    File(mainLineStrikeSleeveListJsonPath),
+    File(mainQuickSwapListJsonPath),
+  ];
+
+  for (var file in jsonFiles) {
+    if (file.existsSync()) {
+      String content = await file.readAsString();
+      if (content.isNotEmpty) {
+        content.replaceAll(oldPath, newPath);
+        await file.writeAsString(content);
+      }
+    }
+  }
+
+  return true;
+}

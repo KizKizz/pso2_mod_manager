@@ -329,6 +329,7 @@ class _AppSettingsLayoutState extends State<AppSettingsLayout> {
                                     final result = await repathConfirmPopup(context, true, pso2binDirPath);
                                     if (result) {
                                       final prefs = await SharedPreferences.getInstance();
+                                      prefs.setString('pso2binPreviousPath', pso2binDirPath);
                                       pso2binDirPath = '';
                                       modManCurActiveProfile == 1 ? prefs.setString('pso2binDirPath', pso2binDirPath) : prefs.setString('pso2binDirPath_profile2', pso2binDirPath);
                                       pageIndex = 6;
@@ -348,6 +349,55 @@ class _AppSettingsLayoutState extends State<AppSettingsLayout> {
                                     final result = await repathConfirmPopup(context, false, mainDataDirPath);
                                     if (result) {
                                       final prefs = await SharedPreferences.getInstance();
+                                      prefs.setString('mainDirPreviousPath', mainDataDirPath);
+                                      mainDataDirPath = '';
+                                      prefs.setString('mainDataDirPath', mainDataDirPath);
+                                      pageIndex = 6;
+                                      curPage.value = appPages[pageIndex];
+                                    }
+                                  },
+                                  child: Text(appText.selectModManagerDataFolder),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        // Main paths reselect fix
+                        SettingsHeader(icon: Icons.folder, text: appText.pathFix),
+                        Column(
+                          spacing: 5,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            ModManTooltip(
+                              message: appText.dText(appText.currentPathFolder, pso2binDirPath),
+                              child: SizedBox(
+                                width: double.infinity,
+                                child: OutlinedButton(
+                                  onPressed: () async {
+                                    final result = await repathConfirmPopup(context, true, pso2binDirPath);
+                                    if (result) {
+                                      final prefs = await SharedPreferences.getInstance();
+                                      prefs.setString('pso2binPreviousPath', pso2binDirPath);
+                                      pso2binDirPath = '';
+                                      modManCurActiveProfile == 1 ? prefs.setString('pso2binDirPath', pso2binDirPath) : prefs.setString('pso2binDirPath_profile2', pso2binDirPath);
+                                      pageIndex = 6;
+                                      curPage.value = appPages[pageIndex];
+                                    }
+                                  },
+                                  child: Text(appText.selectPso2BinFolder),
+                                ),
+                              ),
+                            ),
+                            ModManTooltip(
+                              message: appText.dText(appText.currentPathFolder, mainDataDirPath),
+                              child: SizedBox(
+                                width: double.infinity,
+                                child: OutlinedButton(
+                                  onPressed: () async {
+                                    final result = await repathConfirmPopup(context, false, mainDataDirPath);
+                                    if (result) {
+                                      final prefs = await SharedPreferences.getInstance();
+                                      prefs.setString('mainDirPreviousPath', mainDataDirPath);
                                       mainDataDirPath = '';
                                       prefs.setString('mainDataDirPath', mainDataDirPath);
                                       pageIndex = 6;

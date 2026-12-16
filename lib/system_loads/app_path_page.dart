@@ -145,7 +145,7 @@ class _AppPathPageState extends State<AppPathPage> {
                     ),
 
                     Visibility(
-                      visible: verTwoMainDataDirPath.isNotEmpty,
+                      visible: verTwoMainDataDirPath.isNotEmpty && !mainDir,
                       child: Column(
                         spacing: 5,
                         mainAxisSize: MainAxisSize.min,

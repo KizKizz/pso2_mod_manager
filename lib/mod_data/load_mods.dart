@@ -15,12 +15,28 @@ import 'package:pso2_mod_manager/mod_data/item_class.dart';
 import 'package:pso2_mod_manager/mod_data/mod_class.dart';
 import 'package:pso2_mod_manager/mod_data/mod_file_class.dart';
 import 'package:pso2_mod_manager/mod_data/sub_mod_class.dart';
+import 'package:pso2_mod_manager/shared_prefs.dart';
 import 'package:pso2_mod_manager/system_loads/app_mod_load_page.dart';
 import 'package:pso2_mod_manager/v3_functions/video_thumbnail_fetch.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 Future<List<CategoryType>> modFileStructureLoader(context, bool reload) async {
   List<CategoryType> structureFromJson = [];
   List<CategoryType> cateTypes = [];
+
+  // Rename paths in json files
+  final prefs = await SharedPreferences.getInstance();
+  pso2binPreviousPath = prefs.getString('pso2binPreviousPath') ?? '';
+  mainDirPreviousPath = prefs.getString('mainDirPreviousPath') ?? '';
+
+  if (pso2binPreviousPath.isNotEmpty) {
+    bool result = await jsonFilePathsReplace(pso2binPreviousPath, pso2binDirPath);
+    if (result) prefs.setString('pso2binPreviousPath', '');
+  }
+  if (mainDirPreviousPath.isNotEmpty) {
+    bool result = await jsonFilePathsReplace(mainDirPreviousPath, mainDataDirPath);
+    if (result) prefs.setString('mainDirPreviousPath', '');
+  }
 
   //Load list from json
   String modSettingsFromJson = await File(mainModListJsonPath).readAsString();

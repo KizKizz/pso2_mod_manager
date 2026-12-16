@@ -414,7 +414,8 @@ class AppText {
       showCustomCmlFiles = 'Show Custom Cml Files',
       showPremades = 'Show Premades',
       playerItemDatabase = 'Player Item Database',
-      manualDownload = 'Manual Download';
+      manualDownload = 'Manual Download',
+      pathFix = 'Path Fix';
 
   // Errors
   String failedToFetchRemoteLocaleData = 'Failed to fetch remote locale data',
