@@ -423,6 +423,16 @@ AppText _$AppTextFromJson(Map<String, dynamic> json) => AppText()
   ..showPremades = json['showPremades'] as String
   ..playerItemDatabase = json['playerItemDatabase'] as String
   ..manualDownload = json['manualDownload'] as String
+  ..pathFix = json['pathFix'] as String
+  ..currentPso2binPath = json['currentPso2binPath'] as String
+  ..currentMainFolderPath = json['currentMainFolderPath'] as String
+  ..previousPso2binPath = json['previousPso2binPath'] as String
+  ..previousMainFolderPath = json['previousMainFolderPath'] as String
+  ..enterPath = json['enterPath'] as String
+  ..working = json['working'] as String
+  ..processing = json['processing'] as String
+  ..pso2binPath = json['pso2binPath'] as String
+  ..mainDataFolderPath = json['mainDataFolderPath'] as String
   ..failedToFetchRemoteLocaleData =
       json['failedToFetchRemoteLocaleData'] as String
   ..unableToUpdateFile = json['unableToUpdateFile'] as String
@@ -942,6 +952,16 @@ Map<String, dynamic> _$AppTextToJson(AppText instance) => <String, dynamic>{
   'showPremades': instance.showPremades,
   'playerItemDatabase': instance.playerItemDatabase,
   'manualDownload': instance.manualDownload,
+  'pathFix': instance.pathFix,
+  'currentPso2binPath': instance.currentPso2binPath,
+  'currentMainFolderPath': instance.currentMainFolderPath,
+  'previousPso2binPath': instance.previousPso2binPath,
+  'previousMainFolderPath': instance.previousMainFolderPath,
+  'enterPath': instance.enterPath,
+  'working': instance.working,
+  'processing': instance.processing,
+  'pso2binPath': instance.pso2binPath,
+  'mainDataFolderPath': instance.mainDataFolderPath,
   'failedToFetchRemoteLocaleData': instance.failedToFetchRemoteLocaleData,
   'unableToUpdateFile': instance.unableToUpdateFile,
   'unableToGetAppVersionDataFromGitHub':

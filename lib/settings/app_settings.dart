@@ -9,6 +9,7 @@ import 'package:pso2_mod_manager/app_pages_index.dart';
 import 'package:pso2_mod_manager/global_vars.dart';
 import 'package:pso2_mod_manager/settings/profile_reload_popup.dart';
 import 'package:pso2_mod_manager/settings/repath_confirm_popup.dart';
+import 'package:pso2_mod_manager/settings/repath_fix_confirm_popup.dart';
 import 'package:pso2_mod_manager/shared_prefs.dart';
 import 'package:pso2_mod_manager/v3_home/homepage.dart';
 import 'package:pso2_mod_manager/v3_home/settings.dart';
@@ -329,6 +330,7 @@ class _AppSettingsLayoutState extends State<AppSettingsLayout> {
                                     final result = await repathConfirmPopup(context, true, pso2binDirPath);
                                     if (result) {
                                       final prefs = await SharedPreferences.getInstance();
+                                      prefs.setString('pso2binPreviousPath', pso2binDirPath);
                                       pso2binDirPath = '';
                                       modManCurActiveProfile == 1 ? prefs.setString('pso2binDirPath', pso2binDirPath) : prefs.setString('pso2binDirPath_profile2', pso2binDirPath);
                                       pageIndex = 6;
@@ -348,6 +350,7 @@ class _AppSettingsLayoutState extends State<AppSettingsLayout> {
                                     final result = await repathConfirmPopup(context, false, mainDataDirPath);
                                     if (result) {
                                       final prefs = await SharedPreferences.getInstance();
+                                      prefs.setString('mainDirPreviousPath', mainDataDirPath);
                                       mainDataDirPath = '';
                                       prefs.setString('mainDataDirPath', mainDataDirPath);
                                       pageIndex = 6;
@@ -356,6 +359,42 @@ class _AppSettingsLayoutState extends State<AppSettingsLayout> {
                                   },
                                   child: Text(appText.selectModManagerDataFolder),
                                 ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        // Main paths reselect fix
+                        SettingsHeader(icon: Icons.folder, text: appText.pathFix),
+                        Column(
+                          spacing: 5,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            SizedBox(
+                              width: double.infinity,
+                              child: OutlinedButton(
+                                onPressed: () async {
+                                  final result = await repathFixConfirmPopup(context, true, pso2binDirPath);
+                                  if (result) {
+                                    modListReload = true;
+                                    pageIndex = 6;
+                                    curPage.value = appPages[pageIndex];
+                                  }
+                                },
+                                child: Text(appText.pso2binPath),
+                              ),
+                            ),
+                            SizedBox(
+                              width: double.infinity,
+                              child: OutlinedButton(
+                                onPressed: () async {
+                                  final result = await repathFixConfirmPopup(context, false, mainDataDirPath);
+                                  if (result) {
+                                    modListReload = true;
+                                    pageIndex = 6;
+                                    curPage.value = appPages[pageIndex];
+                                  }
+                                },
+                                child: Text(appText.mainDataFolderPath),
                               ),
                             ),
                           ],

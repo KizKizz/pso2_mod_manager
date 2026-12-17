@@ -9,6 +9,7 @@ import 'package:path/path.dart' as p;
 import 'package:pso2_mod_manager/v3_functions/modified_ice_file_save.dart';
 import 'package:pso2_mod_manager/v3_functions/pso2_version_check.dart';
 import 'package:pso2_mod_manager/v3_widgets/background_slideshow.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 String mainModDirPath = '$mainDataDirPath${p.separator}Mods';
 String backupDirPath = '';
@@ -65,8 +66,15 @@ String githubIconDatabaseLink = 'https://raw.githubusercontent.com/KizKizz/pso2n
 Future<(bool, bool)> appMainPathsCheck() async {
   bool pso2bin = true;
   bool mainDir = true;
-  if (pso2binDirPath.isEmpty || !await Directory(pso2binDirPath).exists()) pso2bin = false;
-  if (mainDataDirPath.isEmpty || !await Directory(mainDataDirPath).exists()) mainDir = false;
+  final prefs = await SharedPreferences.getInstance();
+  if (pso2binDirPath.isEmpty || !await Directory(pso2binDirPath).exists()) {
+    pso2bin = false;
+    if (pso2binDirPath.isNotEmpty) prefs.setString('pso2binPreviousPath', pso2binDirPath);
+  }
+  if (mainDataDirPath.isEmpty || !await Directory(mainDataDirPath).exists()) {
+    mainDir = false;
+    if (mainDataDirPath.isNotEmpty) prefs.setString('mainDirPreviousPath', mainDataDirPath);
+  }
 
   return (pso2bin, mainDir);
 }
@@ -235,4 +243,34 @@ Future<void> createMainDirs() async {
   if (Platform.isWindows && Directory(modSwapTempDirPath).existsSync()) await Process.run('cmd', ['/c', 'rmdir', '/S', '/Q', modSwapTempDirPath]);
   if (Directory(modAddTempDirPath).existsSync()) Directory(modAddTempDirPath).deleteSync(recursive: true);
   if (Directory(modSwapTempDirPath).existsSync()) Directory(modSwapTempDirPath).deleteSync(recursive: true);
+}
+
+Future<bool> jsonFilePathsReplace(String oldPath, String newPath) async {
+  if (oldPath.isEmpty || newPath.isEmpty) return false;
+
+  final jsonFiles = [
+    File(mainModListJsonPath),
+    File(mainModSetListJsonPath),
+    File(mainAqmInjectListJsonPath),
+    File(mainCmlItemListJsonPath),
+    File(mainVitalGaugeListJsonPath),
+    File(mainLineStrikeCardListJsonPath),
+    File(mainLineStrikeBoardListJsonPath),
+    File(mainLineStrikeSleeveListJsonPath),
+    File(mainQuickSwapListJsonPath),
+  ];
+
+  for (var file in jsonFiles) {
+    if (file.existsSync()) {
+      String content = await file.readAsString();
+      if (content.isNotEmpty) {
+        String replacedContent = p.separator == '\\'
+            ? content.replaceAll(oldPath.trim().replaceAll('\\', '\\\\'), newPath.trim().replaceAll('\\', '\\\\'))
+            : content.replaceAll(oldPath.trim(), newPath.trim());
+        await file.writeAsString(replacedContent);
+      }
+    }
+  }
+
+  return true;
 }

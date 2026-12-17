@@ -145,6 +145,8 @@ class _MainItemSwapGridState extends State<MainItemSwapGrid> {
                     savePref: () {
                       lScrollController.jumpTo(0);
                       rScrollController.jumpTo(0);
+                      lSelectedItemData.value = null;
+                      rSelectedItemData.value = null;
                     },
                   ),
                 ),
@@ -184,6 +186,8 @@ class _MainItemSwapGridState extends State<MainItemSwapGrid> {
                     savePref: () {
                       lScrollController.jumpTo(0);
                       rScrollController.jumpTo(0);
+                      lSelectedItemData.value = null;
+                      rSelectedItemData.value = null;
                     },
                   ),
                 ),
