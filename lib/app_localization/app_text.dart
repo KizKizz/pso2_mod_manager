@@ -317,7 +317,7 @@ class AppText {
       fetchingNecessaryDirPaths = 'Fetching Necessary Directory Paths',
       missingPathsFound = 'Missing Path(s) Found',
       pso2binDirPath = 'pso2_bin directory path',
-      mainDirPath = 'Main directory path',
+      mainDirPath = 'Main Data directory path',
       loadingModFiles = 'Loading Mod Files',
       selectAMod = 'Select a mod',
       resetToStartingColor = 'Reset to Starting Color',
@@ -415,7 +415,16 @@ class AppText {
       showPremades = 'Show Premades',
       playerItemDatabase = 'Player Item Database',
       manualDownload = 'Manual Download',
-      pathFix = 'Path Fix';
+      pathFix = 'Path Fix',
+      currentPso2binPath = 'Current pso2_bin path:',
+      currentMainFolderPath = 'Current Main Data (PSO2 Mod Manager) folder path:',
+      previousPso2binPath = 'Previous pso2_bin path:',
+      previousMainFolderPath = 'Previous Main Data (PSO2 Mod Manager) folder path:',
+      enterPath = 'Enter path',
+      working = 'Working...',
+      processing = 'Processing...',
+      pso2binPath = 'pso2_bin Folder Path',
+      mainDataFolderPath = 'Main Data Folder Path';
 
   // Errors
   String failedToFetchRemoteLocaleData = 'Failed to fetch remote locale data',

@@ -17,12 +17,14 @@ import 'package:pso2_mod_manager/mod_data/mod_file_class.dart';
 import 'package:pso2_mod_manager/mod_data/sub_mod_class.dart';
 import 'package:pso2_mod_manager/shared_prefs.dart';
 import 'package:pso2_mod_manager/system_loads/app_mod_load_page.dart';
+import 'package:pso2_mod_manager/v2_home/homepage_v2.dart';
 import 'package:pso2_mod_manager/v3_functions/video_thumbnail_fetch.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Future<List<CategoryType>> modFileStructureLoader(context, bool reload) async {
   List<CategoryType> structureFromJson = [];
   List<CategoryType> cateTypes = [];
+  selectedItemV2.value = null;
 
   // Rename paths in json files
   final prefs = await SharedPreferences.getInstance();

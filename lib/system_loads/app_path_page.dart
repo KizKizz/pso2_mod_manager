@@ -77,6 +77,7 @@ class _AppPathPageState extends State<AppPathPage> {
                                 controller: pso2binPathText,
                                 decoration: InputDecoration(labelText: appText.pso2binDirPath),
                                 maxLines: 1,
+                                readOnly: true,
                               ),
                             ),
                             ElevatedButton(
@@ -117,6 +118,7 @@ class _AppPathPageState extends State<AppPathPage> {
                                 controller: mainDirPathText,
                                 decoration: InputDecoration(labelText: appText.mainDirPath),
                                 maxLines: 1,
+                                readOnly: true,
                               ),
                             ),
                             ElevatedButton(
@@ -178,7 +180,7 @@ class _AppPathPageState extends State<AppPathPage> {
                                     }
                                     createMainDirs();
                                     pageIndex++;
-                                    curPage.value = appPages[pageIndex];
+                                    curPage.value = AppModLoadPage(isModReload: true);
                                   }
                                 : null,
                             child: Text(appText.save),
